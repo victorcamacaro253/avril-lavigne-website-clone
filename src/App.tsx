@@ -1,36 +1,68 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Index from './pages/index'; // .tsx extension is optional in imports
-import Header from './components/header';
-import Footer from './components/Footer';
-import Aboutme from './pages/aboutMe';
-import ProjectDetail from './pages/ProjectDetail';
-import LanguageProvider from './context/languageContext';
-import Websites from './pages/Websites';
-import WebsiteDetail from './pages/WebsiteDetail';
-import ProjectsPage from './pages/projectsPage';
+// src/App.tsx
+
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { NavMenu } from './components/ui/NavMenu';
+import { Hero } from './components/sections/Hero';
+import { TourSection } from './components/sections/TourSection';
+import { VideosSection } from './components/sections/VideosSection';
+import { MusicSection } from './components/sections/MusicSection';
+import { PhotosSection } from './components/sections/PhotosSection';
+import { Footer } from './components/layout/Footer';
+import { MerchPage } from './pages/MerchPage';
+import { 
+  navItems, 
+  sectionTitles, 
+  heroImages, 
+  videos, 
+  albums, 
+  socialLinks, 
+  footerInfo,
+  instagramPosts
+} from './data/mockData';
+
 
 function App() {
   return (
-    <Router>
-      <LanguageProvider>
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/aboutme" element={<Aboutme />} />
-            <Route path="/projects/:id" element={<ProjectDetail />} />
-             <Route path="/websites" element={<Websites />} />
-             <Route path="/websites/:id" element={<WebsiteDetail />} />
-            <Route path="/projects" element={<ProjectsPage />} />
+    <BrowserRouter>
+      <div className="bg-black text-white min-h-screen">
+        <Routes>
+          {/* Ruta principal - Home */}
+          <Route
+            path="/"
+            element={
+              <>
+                <NavMenu items={navItems} />
+                <Hero 
+                  desktopImage={heroImages.desktop}
+                  mobileImage={heroImages.mobile}
+                />
+                <TourSection titleImage={sectionTitles.tour} />
+                <VideosSection 
+                  titleImage={sectionTitles.videos}
+                  videos={videos}
+                />
+                <MusicSection 
+                  titleImage={sectionTitles.music}
+                  albums={albums}
+                />
+                <PhotosSection 
+                  titleImage={sectionTitles.photos}
+                  posts={instagramPosts}
+                />
+                <Footer 
+                  socialLinks={socialLinks}
+                  copyright={footerInfo.copyright}
+                  logo={footerInfo.logo}
+                />
+              </>
+            }
+          />
 
-        
-          </Routes>
-        </main>
-        <Footer />
+          {/* Ruta de Merch - Tienda */}
+          <Route path="/merch" element={<MerchPage />} />
+        </Routes>
       </div>
-      </LanguageProvider>
-    </Router>
+    </BrowserRouter>
   );
 }
 
